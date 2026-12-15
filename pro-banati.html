@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c24d7e">
+<title>نُور رمضان برو — نسخة بناتي</title>
+<style>
+:root{--mint:#fdeef3;--mint2:#c98a7a;--lav:#f0e2f4;--lav2:#9668b8;--peach:#fdeadb;--pink:#fde7ef;--pink2:#c24d7e;--cream:#fffaf7;--gold:#fbeedd;--gold2:#b0765f;--sky:#f6e8f2;--ink:#4a2c3e;--mut:#a8839a;--card:#ffffff;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#fde7ef,#f3e9f7 34%,#fdeef3 68%,#fbeedd);color:var(--ink);padding-bottom:104px}
+header{position:relative;padding:26px 14px 0}
+.hero{max-width:560px;margin:0 auto;background:linear-gradient(160deg,rgba(255,250,240,.97),rgba(253,231,239,.95));border-radius:26px;padding:22px 18px 18px;box-shadow:0 14px 34px rgba(74,44,62,.20);text-align:center;position:relative;overflow:hidden}
+.hero .hero-moon{font-size:52px;line-height:1;display:block}
+.hero .pro{display:inline-block;background:linear-gradient(90deg,#d99a86,#c98a7a);color:#fff;font-weight:800;font-size:13px;letter-spacing:2px;border-radius:99px;padding:3px 16px;margin-top:8px;direction:ltr}
+.hero h1{margin:6px 0 0;font-size:36px;color:var(--lav2)}
+.hero p{margin:6px 0 0;color:var(--mut);font-size:15px;line-height:1.7}
+.athr-hero-logo{width:58px;height:58px;border-radius:50%;display:block;margin:12px auto 0;box-shadow:0 4px 14px rgba(74,44,62,.25)}
+main{max-width:560px;margin:0 auto;padding:14px}
+.progress{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 6px 20px rgba(74,44,62,.08);margin-bottom:14px}
+.progress .row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px;font-size:15px}
+.bar{height:14px;background:var(--lav);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink2),var(--lav2));border-radius:99px;transition:width .4s}
+.bar.mint i{background:linear-gradient(90deg,#e0a893,var(--mint2))}
+.bar.gold i{background:linear-gradient(90deg,#d99a86,var(--gold2))}
+section{display:none}
+section.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 8px 24px rgba(74,44,62,.10);margin-bottom:14px;border-top:7px solid var(--mint2);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:-46px;left:-46px;width:120px;height:120px;border-radius:50%;background:var(--tint,#fdeef3);opacity:.55}
+.card>*{position:relative}
+.card h2{margin:0 0 4px;font-size:23px;color:var(--lav2)}
+.card .sub{color:var(--mut);margin:0 0 14px;font-size:14px;line-height:1.7}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input[type=text],input[type=number],textarea,select{width:100%;border:2px solid var(--lav);background:var(--cream);border-radius:14px;padding:13px 14px;font-size:17px;font-family:inherit;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--mint2);background:#fff}
+textarea{min-height:84px;resize:vertical;line-height:1.7}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.moon,.juz{border:2px solid var(--lav);background:var(--cream);border-radius:16px;padding:10px 2px;text-align:center;font-size:22px;cursor:pointer;user-select:none;transition:.2s}
+.moon small,.juz small{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.moon.done{background:linear-gradient(160deg,#f6cfc0,#eda58f);border-color:#dd8a6d;transform:scale(1.06);box-shadow:0 6px 14px rgba(221,138,109,.35)}
+.juz{font-size:16px;font-weight:800;padding:14px 2px}
+.juz.done{background:linear-gradient(160deg,#f2cdbd,#e0a893);border-color:#c98a7a;color:#7a3e60;box-shadow:0 6px 14px rgba(201,138,122,.3)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.chk{display:flex;align-items:center;gap:9px;background:var(--cream);border:2px solid var(--lav);border-radius:14px;padding:13px 12px;font-weight:700;cursor:pointer;user-select:none;font-size:15px}
+.chk input{width:24px;height:24px;accent-color:var(--mint2);flex:none}
+.chk.done{background:var(--mint);border-color:var(--mint2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.daypick{display:flex;align-items:center;gap:10px}
+.daypick button{width:52px;height:52px;border:none;border-radius:16px;background:var(--lav);color:var(--lav2);font-size:24px;font-weight:800;cursor:pointer;flex:none}
+.daypick select{text-align:center;font-weight:800}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:16px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:12px}
+.btn.main{background:linear-gradient(90deg,var(--pink2),var(--lav2));color:#fff}
+.btn.soft{background:var(--lav);color:var(--lav2)}
+.btn.danger{background:var(--pink);color:#a83a63}
+.saved{text-align:center;color:var(--mint2);font-weight:700;font-size:14px;min-height:20px;margin-top:6px}
+nav{position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--lav);display:flex;overflow-x:auto;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:9;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 62px;border:none;background:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--mut);padding:8px 2px;border-radius:14px;cursor:pointer;white-space:nowrap}
+nav button span{display:block;font-size:21px;margin-bottom:2px}
+nav button.on{background:var(--pink);color:#9d2c54}
+.hint{background:var(--peach);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.8}
+.dua-box{background:linear-gradient(160deg,var(--lav),var(--pink));border-radius:16px;padding:16px;font-size:18px;line-height:2;text-align:center;font-weight:700;color:var(--lav2)}
+.seg{display:flex;background:var(--cream);border:2px solid var(--lav);border-radius:16px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:none;background:none;font-family:inherit;font-weight:800;font-size:15px;color:var(--mut);padding:11px 2px;border-radius:12px;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,var(--pink2),var(--lav2));color:#fff}
+.dhikr{background:var(--cream);border:2px solid var(--lav);border-radius:16px;padding:14px;margin-bottom:10px}
+.dhikr.done{background:var(--mint);border-color:var(--mint2)}
+.dhikr .txt{font-size:17px;line-height:2;font-weight:600}
+.dhikr .row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dhikr .target{background:var(--gold);color:var(--gold2);font-weight:800;font-size:13px;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.dhikr .tap{flex:1;border:none;border-radius:14px;padding:13px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--mint2),#e0a893);color:#fff}
+.dhikr.done .tap{background:var(--mint2)}
+.dhikr .rst{width:46px;height:46px;flex:none;border:2px solid var(--lav);background:#fff;border-radius:14px;font-size:19px;cursor:pointer;color:var(--mut)}
+.recipe-hero{background:linear-gradient(160deg,var(--pink),var(--peach));border-radius:16px;padding:16px;text-align:center}
+.recipe-hero .dish{font-size:24px;font-weight:800;color:#9d2c54;margin:4px 0}
+.recipe-hero .lbl{color:var(--mut);font-weight:700;font-size:13px}
+.rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.rtile{border:2px solid var(--lav);background:var(--cream);border-radius:14px;padding:10px 2px;text-align:center;font-weight:800;cursor:pointer;user-select:none;font-size:15px}
+.rtile small{display:block;font-size:16px}
+.rtile.cur{border-color:var(--pink2);background:var(--pink)}
+.rtile.cooked{background:linear-gradient(160deg,#f2cdbd,#e0a893);border-color:var(--mint2);color:#7a3e60}
+.chal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctile{border:2px solid var(--lav);background:var(--cream);border-radius:16px;padding:12px;cursor:pointer;user-select:none;min-height:96px}
+.ctile .n{display:inline-block;background:var(--lav);color:var(--lav2);font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.ctile .t{font-size:14.5px;line-height:1.7;font-weight:600}
+.ctile.done{background:linear-gradient(160deg,#fbeedd,#fdeadb);border-color:var(--gold2)}
+.ctile.done .n{background:var(--gold2);color:#fff}
+.ctile.done .t{text-decoration:line-through;opacity:.75}
+.water{display:flex;gap:6px;justify-content:space-between}
+.water button{flex:1;font-size:26px;background:var(--sky);border:2px solid #bfe0ef;border-radius:14px;padding:10px 0;cursor:pointer;filter:grayscale(1);opacity:.4}
+.water button.on{filter:none;opacity:1;border-color:#b06ba8;transform:scale(1.05)}
+.mood{display:flex;gap:8px}
+.mood button{flex:1;font-size:30px;background:var(--cream);border:2px solid var(--lav);border-radius:16px;padding:10px 0;cursor:pointer;filter:grayscale(1);opacity:.45}
+.mood button.on{filter:none;opacity:1;background:var(--gold);border-color:var(--gold2);transform:scale(1.06)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats .st{background:var(--cream);border:2px solid var(--lav);border-radius:16px;padding:12px 4px}
+.stats .v{font-size:22px;font-weight:800;color:var(--lav2)}
+.stats .l{font-size:12.5px;color:var(--mut);font-weight:700;margin-top:2px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{border:2px solid var(--lav);background:var(--cream);border-radius:16px;padding:16px 8px;font-family:inherit;font-size:16px;font-weight:800;color:var(--lav2);cursor:pointer}
+.quick button span{display:block;font-size:26px;margin-bottom:4px}
+.athr-credit{background:rgba(255,250,240,.96);border-radius:22px;padding:20px 18px;box-shadow:0 8px 24px rgba(74,44,62,.10);text-align:center;margin:4px 0 14px;border-top:7px solid var(--gold2)}
+.athr-credit img{width:84px;height:84px;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 4px 14px rgba(74,44,62,.25)}
+.athr-credit .t{font-weight:800;font-size:17px;color:var(--lav2);margin:0 0 6px}
+.athr-credit .c{margin:0;color:var(--mut);font-size:15px;line-height:1.9}
+.athr-credit a{color:#a86a7e;font-weight:800;text-decoration:none;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<span class="hero-moon">🌙</span>
+<span class="pro">PRO</span>
+<h1>نُور رمضان برو</h1>
+<p>النسخة الكاملة لتنظيم عبادتك ويومك وصحتك — أذكار ووصفات وتحدي كل يوم، اكتب وعلّم من موبايلك</p>
+<img class="athr-hero-logo" src="data:image/jpeg;base64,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" alt="آثر للتصميمات">
+</div>
+</header>
+<main>
+<div class="progress">
+<div class="row"><span>⭐ إنجاز الشهر كله</span><span id="pAll" dir="ltr">0%</span></div>
+<div class="bar"><i id="bAll"></i></div>
+<div class="row" style="margin-top:14px"><span>🌙 أيام رمضان</span><span id="pDays" dir="ltr">0 / 30</span></div>
+<div class="bar gold"><i id="bDays"></i></div>
+<div class="row" style="margin-top:14px"><span>📖 ختمة القرآن</span><span id="pQuran" dir="ltr">0 / 30 جزء</span></div>
+<div class="bar mint"><i id="bQuran"></i></div>
+<div class="saved" id="saved"></div>
+</div>
+
+<section id="s-home" class="on">
+<div class="card"><h2>أهلًا بك في رمضان 🌙</h2><p class="sub">ابدأ بنية صادقة، وارجع هنا كل يوم تشوف تقدمك</p>
+<label>اسمي</label><input type="text" data-k="name" placeholder="اكتب اسمك">
+<label>نيتي هذا الشهر</label><textarea data-k="intention" placeholder="أقرب إلى الله بـ..."></textarea>
+<label>أهم 3 أهداف</label>
+<input type="text" data-k="goal1" placeholder="الهدف الأول">
+<input type="text" data-k="goal2" placeholder="الهدف الثاني" style="margin-top:10px">
+<input type="text" data-k="goal3" placeholder="الهدف الثالث" style="margin-top:10px">
+<div class="two">
+<div><label>عادة أريد تركها</label><input type="text" data-k="quit"></div>
+<div><label>عادة أريد بنائها</label><input type="text" data-k="build"></div>
+</div>
+</div>
+<div class="card"><h2>أقسامك</h2><p class="sub">اضغط على أي قسم للانتقال إليه مباشرة</p>
+<div class="quick">
+<button data-go="s-worship"><span>🕌</span>عبادتي اليومية</button>
+<button data-go="s-adhkar"><span>📿</span>الأذكار الكاملة</button>
+<button data-go="s-recipes"><span>🍽️</span>وصفات 30 يوم</button>
+<button data-go="s-challenge"><span>🏆</span>تحدي 30 يوم</button>
+<button data-go="s-health"><span>💚</span>صحتي ونومي</button>
+<button data-go="s-lastten"><span>✨</span>العشر الأواخر</button>
+</div></div>
+<div class="card"><h2>خريطة رمضان</h2><p class="sub">علّم على هلال بعد كل يوم يمر</p>
+<div class="grid6" id="moons"></div>
+</div>
+<div class="card"><h2>ختمة القرآن</h2><p class="sub">علّم على كل جزء تنهيه</p>
+<div class="two"><div><label>هدفي</label><input type="text" data-k="quranGoal" placeholder="ختمة كاملة"></div>
+<div><label>صفحات كل يوم</label><input type="number" data-k="quranPages" inputmode="numeric"></div></div>
+<div class="grid6" id="ajza" style="margin-top:14px"></div>
+<label>آية تدبرتها</label><textarea data-k="ayah" placeholder="اكتب الآية وما فهمته منها..."></textarea>
+</div>
+</section>
+
+<section id="s-worship">
+<div class="card"><h2>عبادتي اليومية 🕌</h2><p class="sub">كل يوم له صفحته — بياناتك محفوظة تلقائيًا على جهازك</p>
+<div class="daypick"><button data-dir="-1" aria-label="اليوم السابق">›</button>
+<select class="daySel"></select>
+<button data-dir="1" aria-label="اليوم التالي">‹</button></div>
+<div class="two">
+<div><label>اليوم والتاريخ</label><input type="text" data-d="date" placeholder="مثال: الاثنين 1 رمضان"></div>
+<div><label>وقت الإفطار</label><input type="text" data-d="iftar" placeholder="6:15"></div>
+<div><label>وقت السحور</label><input type="text" data-d="suhoor" placeholder="4:30"></div>
+<div><label>وقت الفجر</label><input type="text" data-d="fajr" placeholder="4:50"></div>
+</div>
+<label>صلواتي الخمس</label><div class="checks" id="prayers"></div>
+<label>نوافل وقيام</label><div class="checks" id="nawafil"></div>
+<div class="two">
+<div><label>صفحات القرآن اليوم</label><input type="number" data-d="qpages" inputmode="numeric" placeholder="20"></div>
+<div><label>وصلت إلى جزء</label><input type="text" data-d="qjuz" placeholder="الجزء الأول"></div>
+</div>
+<label>قرآني اليوم (السورة والصفحات)</label><input type="text" data-d="quran" placeholder="سورة البقرة، من صفحة 1 إلى 20">
+<label>ركعات التراويح</label><input type="number" data-d="taraweeh" inputmode="numeric" placeholder="11">
+</div>
+<div class="card"><h2>دعاء اليوم 🤲</h2><p class="sub">دعاء جديد كل يوم من أيام رمضان</p>
+<div class="dua-box" id="duaOfDay"></div>
+<label>دعائي الخاص اليوم</label><textarea data-d="myDua" placeholder="ادعُ بما في قلبك..."></textarea>
+<label>لمن دعوت اليوم؟</label><input type="text" data-d="duaFor" placeholder="أسماء من دعوت لهم بظهر الغيب">
+</div>
+<div class="card"><h2>يومي باختصار</h2><p class="sub">ثلاثة أسطر تصنع يومًا أجمل</p>
+<label>عمل خير اليوم</label><input type="text" data-d="deed">
+<label>نعمة أشكر الله عليها</label><input type="text" data-d="gratitude">
+<label>أهم شيء لغدًا</label><input type="text" data-d="tomorrow">
+</div>
+</section>
+
+<section id="s-adhkar">
+<div class="card"><h2>الأذكار الكاملة 📿</h2><p class="sub">اضغط على زر العدّ بعد كل مرة، وسيُحفظ تقدمك لليوم تلقائيًا</p>
+<div class="daypick"><button data-dir="-1" aria-label="اليوم السابق">›</button>
+<select class="daySel"></select>
+<button data-dir="1" aria-label="اليوم التالي">‹</button></div>
+<div class="seg" style="margin-top:14px" id="adhkarSeg">
+<button data-cat="morning" class="on">☀️ الصباح</button>
+<button data-cat="evening">🌆 المساء</button>
+<button data-cat="prayer">🕌 بعد الصلاة</button>
+</div>
+<div class="row" style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px"><span id="adhkarLabel">أذكار الصباح</span><span id="adhkarPct" dir="ltr">0%</span></div>
+<div class="bar mint" style="margin-bottom:14px"><i id="adhkarBar"></i></div>
+<div id="adhkarList"></div>
+<button class="btn soft" id="adhkarReset">تصفير أذكار هذا القسم لليوم</button>
+</div>
+</section>
+
+<section id="s-recipes">
+<div class="card"><h2>وصفات 30 يوم 🍽️</h2><p class="sub">فكرة إفطار وسحور لكل يوم — علّم على اليوم بعد ما تطبخه</p>
+<div class="daypick"><button data-dir="-1" aria-label="اليوم السابق">›</button>
+<select class="daySel"></select>
+<button data-dir="1" aria-label="اليوم التالي">‹</button></div>
+<div id="recipeDetail" style="margin-top:14px"></div>
+<label class="chk" id="cookedWrap" style="margin-top:14px"><input type="checkbox" id="cookedChk"> طبخت وصفة اليوم ✓</label>
+<label>ملاحظات التسوق لهذا اليوم</label>
+<textarea data-r="shopNote" placeholder="مثال: أشتري طماطم وخيار وليمون..."></textarea>
+<label>تعديلي على الوصفة</label>
+<input type="text" data-r="myTwist" placeholder="مثال: أضفت جبنة على الوجه">
+</div>
+<div class="card"><h2>خريطة الوصفات</h2><p class="sub">اضغط على أي يوم لعرض وصفته — الأخضر يعني أنك طبخته</p>
+<div class="rgrid" id="recipeGrid"></div>
+</div>
+<div class="card"><h2>قائمة تسوقي العامة 🛒</h2><p class="sub">اكتب الأصناف وعلّم عليها بعد الشراء</p>
+<div id="shopping"></div>
+</div>
+</section>
+
+<section id="s-challenge">
+<div class="card"><h2>تحدي 30 يوم 🏆</h2><p class="sub">مهمة صغيرة كل يوم تصنع أثرًا كبيرًا — اضغط على البطاقة عند إتمامها</p>
+<div class="row" style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px"><span>تقدم التحدي</span><span id="chalPct" dir="ltr">0 / 30</span></div>
+<div class="bar gold" style="margin-bottom:14px"><i id="chalBar"></i></div>
+<div class="chal" id="chalGrid"></div>
+<label>أجمل ما حدث في التحدي</label>
+<textarea data-k="chalBest" placeholder="اكتب لحظة لا تُنسى من أيام التحدي..."></textarea>
+</div>
+</section>
+
+<section id="s-health">
+<div class="card"><h2>صحتي ونومي 💚</h2><p class="sub">تابع نومك وماءك وحركتك ومزاجك كل يوم</p>
+<div class="daypick"><button data-dir="-1" aria-label="اليوم السابق">›</button>
+<select class="daySel"></select>
+<button data-dir="1" aria-label="اليوم التالي">‹</button></div>
+<div class="two">
+<div><label>ساعات النوم</label><input type="number" data-h="sleep" inputmode="decimal" step="0.5" placeholder="7"></div>
+<div><label>جودة النوم</label><select data-h="sleepQ"><option value="">اختر</option><option>ممتازة</option><option>جيدة</option><option>متوسطة</option><option>ضعيفة</option></select></div>
+<div><label>نمت الساعة</label><input type="text" data-h="bedtime" placeholder="11:30 مساءً"></div>
+<div><label>استيقظت الساعة</label><input type="text" data-h="waketime" placeholder="4:30 فجرًا"></div>
+</div>
+<label>أكواب الماء (اضغط على كل كوب تشربه)</label>
+<div class="water" id="waterRow"></div>
+<div class="two">
+<div><label>عدد الخطوات</label><input type="number" data-h="steps" inputmode="numeric" placeholder="6000"></div>
+<div><label>دقائق الحركة أو الرياضة</label><input type="number" data-h="activityMin" inputmode="numeric" placeholder="20"></div>
+</div>
+<label>نوع الحركة اليوم</label><input type="text" data-h="activity" placeholder="مشي بعد التراويح، تمارين خفيفة...">
+<label>مزاجي اليوم</label>
+<div class="mood" id="moodRow"></div>
+<div class="two">
+<div><label>وزني (اختياري)</label><input type="number" data-h="weight" inputmode="decimal" step="0.1" placeholder="70"></div>
+<div><label>طاقتي من 10</label><input type="number" data-h="energy" inputmode="numeric" min="1" max="10" placeholder="8"></div>
+</div>
+<label>ملاحظة صحية</label><textarea data-h="note" placeholder="صداع خفيف، قللت القهوة، شربت ماء أكثر..."></textarea>
+</div>
+<div class="card"><h2>ملخص صحتي في رمضان</h2><p class="sub">يُحسب تلقائيًا من الأيام التي سجلتها</p>
+<div class="stats">
+<div class="st"><div class="v" id="avgSleep">—</div><div class="l">متوسط النوم (ساعة)</div></div>
+<div class="st"><div class="v" id="avgWater">—</div><div class="l">متوسط الماء (كوب)</div></div>
+<div class="st"><div class="v" id="totSteps">—</div><div class="l">مجموع الخطوات</div></div>
+</div></div>
+</section>
+
+<section id="s-lastten">
+<div class="card"><h2>العشر الأواخر ✨</h2><p class="sub">ليالٍ عظيمة تستحق خطة هادئة — علّم على عبادات كل ليلة</p>
+<div id="lastTen"></div>
+</div>
+<div class="card"><h2>ليلة القدر 🌙</h2><p class="sub">خير من ألف شهر — حضّر قلبك ودعاءك من الآن</p>
+<div class="dua-box">اللهم إنك عفوٌّ تحب العفو فاعفُ عني</div>
+<label>دعائي الأهم</label><textarea data-k="qadrDua"></textarea>
+<label>عبادتي هذه الليلة</label><textarea data-k="qadrWorship"></textarea>
+<label>لمن سأدعو</label><input type="text" data-k="qadrPeople">
+</div>
+</section>
+
+<section id="s-more">
+<div class="card"><h2>أدعيتي المفضلة 🤲</h2><p class="sub">اجمع أدعيتك وارجع لها كل ليلة</p><div id="duas"></div></div>
+<div class="card"><h2>الصدقات وأعمال الخير</h2><p class="sub">كل عمل صغير له أثر</p>
+<label>هدف الصدقة هذا الشهر</label><input type="text" data-k="charityGoal">
+<div id="charity"></div></div>
+<div class="card"><h2>ذكريات رمضان</h2><p class="sub">لحظات تستحق أن تبقى</p>
+<label>أجمل لحظة</label><textarea data-k="memBest"></textarea>
+<label>إفطار لا يُنسى</label><input type="text" data-k="memIftar">
+<label>جملة أريد تذكرها من رمضان هذا</label><input type="text" data-k="memQuote">
+<label>عادات أكمل بها بعد رمضان</label><textarea data-k="habitsAfter" placeholder="صلاة الفجر في وقتها، ورد يومي، صدقة أسبوعية..."></textarea>
+<label>وعدي لنفسي</label><textarea data-k="promise"></textarea>
+</div>
+<div class="card"><h2>ملاحظاتي 📝</h2>
+<textarea data-k="notes" style="min-height:180px" placeholder="اكتب أي شيء هنا..."></textarea></div>
+<div class="card"><h2>بياناتي</h2>
+<p class="hint">كل ما تكتبه يُحفظ تلقائيًا على هذا الجهاز داخل متصفحك. نزّل نسخة احتياطية من وقت لآخر، ويمكنك استرجاعها على أي جهاز.</p>
+<button class="btn main" id="exportBtn">تنزيل نسخة احتياطية</button>
+<button class="btn soft" id="importBtn">استرجاع نسخة احتياطية</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<button class="btn danger" id="resetBtn">مسح كل البيانات والبدء من جديد</button>
+</div>
+</section>
+
+<div class="athr-credit"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADIAMgDASIAAhEBAxEB/8QAHQAAAgICAwEAAAAAAAAAAAAAAAYFBwEEAgMICf/EAEcQAAEDAwIEAwQGBwQKAgMAAAECAwQABREGEgchMUETUWEUInGBCBUjMlJyFkJigpGhwRckM7E1Q1ODkpOistHwY9J0wuH/xAAaAQACAwEBAAAAAAAAAAAAAAADBAACBQEG/8QANhEAAQMCBAELBAEDBQAAAAAAAQACAwQREiEx8EEFEyIyUWFxgZGhsRTB0eEjBkLxMzRSkqL/2gAMAwEAAhEDEQA/APn/AEUUVFEUUUVFEUUVlKVLWEoSVKPQAZJqKLFckIW4sIbQpSj0CRk1Kw7IpakqlrCAT93OP4ntU5FitMtkNMhIGM9v496OyAnM5ILpgNFAR7FMdwXdrIP4uZ/hUoxp+A2kGQt54nBOwgAeY+NT9utFxuhcXBgvOsoyVupADTf5nFEJSPUmmiw8OrtfnP7g1OuqRzW1YYipgB/afO1hPx3qx61dxgiF3FUHOydVIce0R1SG2I0DxnXFBCEIQXFLUewHMk+gpgGk5LCNkuXZbe8rkI8qWhDnLscAhJ/MRjvVkM6Uk2LLE+66J0cyeTrVy1A29Nkjul1TAUsJPdtsIB6HNFt0npJM2Ur+0N24JlxlRXm7NYblLK0FSVe66EICeaRySnaRkYxSz69g6uncL/GSKKVx62qrhWj78WVK9kPtAlez+xA/ac+XiDts3e7uz69Odcf0RlPNkw5VluTw+9HjzELX8BnAUfyqOe2avIWGweBkXXWAHh+ygfoJO8P2Xbt9n/xM47787qV7ppTSRnRD/aO7bm4cYRGG7zYblFUhAKle87sUFc1nkpJSAAMYoLeUr5fYq5o7f5CpJ60tJkrjyYBbebJ8RtSNi0Y6hQ6g+hrTesUZSNyPEa5cue4H+NX0vRy762GYl50NrFlKdrTNu1C2zNY8ksqfCFlHk24FgdBjsl6g4cXawvH21qbaM/cbv8RUMH0S+NzC/jvT8BTMdXC/J1r780J0Erc26KqHbJMQgraAdQCASOWP/cGo9aFtr2rSUkdiMU/3Kz3C1hCp8F2O25jY8cLbc9UOJylXyJqLfYYfAQpAWCB94YwfjRjC1wuwqgmcMnBKVFS0qz7SVRl5H4FH/I1FKSpCylaSlQ6g0u5hbqjtcHaLFFFFVVkUUUVFEUUUVFEUUUVFEUUVu2+3uTnupS0n7y/6D1roBJsFwkAXK64cF+a9saGEj7yz0TTJFgx7e17g94jBcPU/+BU3YrXEU04twOiFHKElDG3xHnFnCG0k8gSQolR5AJJweQp6sNumXm8SbRp6wNwJ7G4uLWlvextI3uPvPIX4TacklZUnP6oPSjF7YLk5keyDZ0vgkWHYZ02KZnhiLCzj22YoMsD99XU9OSdxPlT7buHsK0Qo101LJj2yNIwY8i8R3FOyv/xLcn7V7PZTu1P7NMtuh2uyxFamhXeO8llRad17fm1PsoWOrVpir959z/5CMd/dFJ914ruQpklehI0uFMkZEnVF2cEq8TPM+Icpjp8kt8x50k6onqThiyG99vcmGwxQjFJrvf3VgyYtrssRibdodssDaAFR7hr4iZNUOyotnYw20PLcPnStqLitpmYnwJQ1brvZySL5P+q7cn8kKLjCfRSqqB516TLclynnZEh07nHnlla1nzUo8yfjXCix8mtvikNz6fv38kN9adGCw35J+b4v6mt3u6Vsuk9LI7fVFlZDg/3roWsn1zWrM4wcWJ/KTxK1OU/hanrZT/BBApLopsUkI0YEuaiU/wByYv7QNf79/wCnmqN3n9bSP/vUnC4w8WbdyicStUJH4XJ63Un5LyKSqKsaeI5Fg9FUTSD+4qwnOMuqrlhGrLRpPVbfcXmyMKcP+9aCFj45pi07xX0tCR7PCa1ZoIq5K+obgbnbj+eFKz7volVU3WDQH8nwuFgLeH409kVtXK03Jvv1XoyNBtl+iSJ9qhWrULagVSLhoIiHNA7qlWd8eG767B8DSNdOH0C7wpNz01Jj3GMxkyH7OwtLsXz9qtyj4rOO6mipP7NVew8/Flty4j7seQ0Qpt5lZQtB80qGCD8KsS2cVHZs2M5rmPJnS2MCPqa1rEW7xPI+KMB9I/C4OfnSjqWen6URuN7yt4FMtqIpspBY7390lTbFc4MYTUtpkw8+7PhL8Zn5qT90+igk+lQMiIxLQd5G4dFp5/zq+7nGtl5jo1JKusdsOqDbet7G2qO2tZ6NXSMjCmVn/aDkevvClK+26ZaLgzatQ2Rq4TJGAhaEt73wonatp5pKPEbI/XycfrAUWKt5zouGe98PAKklKWZtOSpWTEdiuYWMpPRQ6Guinm9WphlKXWd3sjxUjw3yPEacQcKQojkSMpIUORCgcDmAoTYSojgwdzZ6KHb0NFczLE3Rca7PC7VatFFFDV0UUUVFEUUVlKVKWEpBJJwAKii7okVcuSG08h1UryFP1msnjwPGW6YsEK8AFtkureXtyUIQCNygMKUSQBkZOSAV+LHEKGEqTzxlagOp6/yq1bRYp94uNo0rZ5SYk+EhK1ulexLK9iHnnnFYwltsOr3HvsSnuKI93MtuTZCA511uCmbdBiaptslTki0G2ewRps24z4SmWozSFFsrWWyMk7V7U7txUVJBUlWak7/eLDY9Moeu1ufYs0wiVA0wtXhS76ockTLkpPNuOMDYwOoAA7msXm/2awaUh3Nxoz7Ky4VaftstISq+yW/cVdJaBjEdBGGmunIADqapW63W5X2+SrzeJrs2fKcLj0h05Us/0A6ADkAABSFPA6pdidk0b2eGgzTUsogFh1it3UuqL5q+8i5X2YHlto8KOw2gNsRWx0bZbHuoQPIfPJqHxRRW2xjWDC0WCzHOLjdxzRRRRVlVZ6Viij1qKIop70bwe4ga38N+02JyPAXz+sJ/2DGPMEjK/wB0Gn5zRPA7hs34mttUvayvLfM2iz8mUq/CspP/AHLH5aQm5RhY7A3pO7G5n9eaajo5HjGeiO05KhwlRbLgSSgHaVAcgfLPn6VlDa3XEttoUtajtSlIyVHyAHU0+cROJadcs2602zTcDTdhtpWYtvh4wVKwCtwgAFWAByHn1zVn6Tty+C3BW18TI2kFaiv95wvx17i1ao6hlGdoKgVDGVDHM4yAMGs1c6GJrnM6bjYNuPc6LsdKJHkNd0RqbfZee5ttuNsfDFzt8uE6pO4NymVNKI8wFAEj1rWq3eJmvrxxvesYsmlJ4dtkV5ctthJfAWogrIWBybCUA+9jmT5ZNQgggEHIPMUxSyvkjBlFncRe9kGojax9mG47VK6f1FeNL3Y3Gyy/BWpPhvNLSFtSGz1bdbPJaT5H5Yq0LLdLJfNPLXboD7tqikyZunEHxZNnURhUu3qV99jmd7J7Eg+dU3WzbrlPs93j3W1y3Ik2MsOMvtHCkKH+fkR0I5Gh1VG2UYm5O3u/BEp6kxnC7RWJcYUXTUJhTci1qtvsMiXCnQoanGn2lENhSSsnBG5O5OdwUAklKU5qurhZQxES+l0yISlhlalNFtbSiMhK0EkpJHMEEggHByCBbdqvdqvWnJlzQ2qHbXFhV9t8RIJtL6/dFxioP+pUThxvpzIPLFLFytEu3Xe5afucn22XMQVJc37g8dinWnUKx7yF+E3tPbcpPY0jTTOYS1+vFNzxhwDm6KmpcZUaQUHmk80nzFdFMcmOiXCIx5FK/I4pdUlSFlChgg4Ip2RmE5JeN+ILFFFFDREVLWeHvKpaxyTyT8e5qLQhTjiW0DKlHAFO8eOmPbkR0qSUjlt75/F/M/zo8DLm54IMzrCwWxYYDNwvjSZuRBjhUqYv8LLY3L+Z5JHqoVc0O1x7PZrnG1KpcdLzab1rJ1pWHG2XF741oaPZx1RBWPLGeSaXdB2yJZrQ/qO4xRLYhNtXN6Pgn2le8pgwwO/iPfaqH4W0VocULrKheBoZyX7TMjPquWoJQOfa7q6MuAnulpJDaR2O6kKgmon5pum9+NkzCBDFzjtd79Uo6o1LcdXapk325BttbmG2YzQw1FZSMNstjshKcAfM96h6PlWSa2GMDGhrdAs5zi44jqsUUVntVlVYoorKUqWoJQlSiegSMk/KoosVt2yW1b73Dnvwm5rcd9DyozqilD21QO1RHPBxz9K1MjbkEY86ZLxoDWVg0pC1LedPS4dqm7fBkuAYO4ZTuAOUbhzG4DNDe9gs151y8VdrXHpNGil9ZcYeIGuUuMXm+OMQFH/R8H+7sAeRAOVD8xNMdn+jpra9cImNY24smU/l5iyrTsddj491aVE43q5kIOMjHPJxVY2Oy3LUeo4Vis8ZUmdNdSyy0nuo9z5ADJJ7AE16sY416w0LCf0TxE0o+/q5tkN2d+EgKj3ZZIQ393AHMjJTyOMEJNY3KD5aRrIqENB1Iy08OztK0aRrJ3OfUk27e/ei8jvMPRpbkaQy4y80ooW06gpUhQOCCDzB9DXrfhNxJTorgJbZ3EnUFuYgrbKbJFZCnJ7sdKlJwpA6pyCEnAwBzPSqQ4p8KeIej5rmptV7bm3PX48q5xlFaUPr5qQ53SdxIB+6ccj2qD4Z6Ge4jcTLfptDxaYUC9LeB95uOjBXt9eYSB5qzRK1lPX0oe9wwDMkZ6a27FSmfLSz4Wt6RyF1ZnEP6S8zUVguWmtJWBNqts5tTD0t9zL60K5KwhHuoJGR1UcE1QffpVq/SItEGycdJNvtkJqHDRb4YZZaSEpSkMhI/wC3r361VVMclwwMp2ugbYOAPf5oNbJK6UtlNyMkUUdqK0UmVJ6dv0/TGo2LzbtinGsocZcGW5DShhbSx3SoZB/j2qz5FsYulogM6eKnQhtV10s44crUhtW+RbHD+NtQJR6eiqp2nvh3cZMtbujm5Xs8qQ8mfZJBOPZrk2MowewcALZHc7aza+HLnm6j4/XxdPUc2fNu0O999kn32KzDvTghEmG+BJjEjGWl80jHmMlJ9Umli7R/uyUJA/VXj+Rq3dcW+Nc7Wzf7fE9nZlNuXBtjGDHcC9syN6eG6Q4kfhWuq5faS7GLSgk7hjl2+NFgeJou9UlbzUiVKK5LQpt1TahgpODRQkZbtpa3z/EPRsZ5+fanOysG53aPblOltt5QDi88kIAJUr91IUflSzZ20oiF1WCFK6A4JA5VYOg7K5ebyiMFndOeZtTau4Dx+1I/Kyh34bh50cyczEXIGDnJAFaMaYzZLZEuMuOlLFniHV0yMroqU6Axa4yvRCAlWPjVCPPyJUp2VLeU9IeWp111RyVrUcqUfiSTVo8Rb8JmijKaw3+lF6fuISO0KL/doqPy8lqHwqq6W5Mj6JkOp3839kWtf0gwaDfwiiiitRIooooqKIqz+BesNJ6K4jPXXVSXW0ORVMRpaG/EEZZIKipI5+8kbcjOMnsarCig1MDaiJ0TtD2IsMpieJG6heitVaG0rrPilonXGmQ2NM6ilkXBKG/DS2tjLrpKP1CpDa9w80k96Q9YccdW6y07ftPXJUd213KaiTGHhhKojSFlSWkY6pICM7snIODzrd4f8Q4Ni4E6z09cJCEzMB2zIUfe8V9tTDpR8EEqPoTVSYCQAOg5Csyio+mWzC+DJpPrf4Hknamo6IMRtizIHp+fVWHwb4iW/hrxCN8udlFxYeZMZbiD9tFSogqW1nkSQMEHqOQI73dxW+kNYIUvTDuiG7TqF5p0XJx+UzuTHTtKQ2kn3mnTk5I5pAHXNeTqmdKabuGr9a2zTVsTmTPfS0FYyG09VLPolIKj8KvV8l00s31U3AZ9lv0h09bNHHzEfEr0PxO+kbYdQcFja9LJfau13QqLNjSG8mC1j3/extWVZ2pI7ZOAQBSB9GOUmL9IiA309ogy2R/y9w/7Kr/XGkLhoTX1y0tclBx2I57jyU7UvtKGUOAdgpJBx2OR2pi4FS/YvpGaRdJwHJpYP77a0f1oH0EEPJ8rafRwJ9skX6qWSqYZdQQPdOf0sIng8a4ErGBItDRz5lLjif8AxVE16Q+l7H26v0pMx/iW99on8roP/wC9eb6Y5DdioYj3fdC5SFql/iiijHKitVIorm089HkNyI7qmnmlhxtxJwUKByCPgQDXDnRXCARYqA2zCuyZKZu1ok3GMwFNXWMNURo6egktfY3GOB+2gqVj4VTl2got19lQgfsml4bUMneggFCv3klJ+dWFw/vAY0h7S97/AOjd4YuJSe8ST/d5Kfh9w/Ol3XdlXabyqJzV7C87a1q8w0ctE/FlbePymsij/hmdEd7FvMrSqP5IxIN7N/RVtdmSiUl0Dk4OvqP/AEUVIXprfC8XqUqBzkH49KKalFnIMRu1dtvZcWxGYYaU64valLY6rUo8gPUk4q2tHqTZ5M6Y1gtWCxz5jbg6PyVoDJdHmnctKEnuG896QNNoQzLkScZXFhOOtgnB3YCc+mApRz2xntTnpuG8nReqP7zHkplGFb0PRiSlZdnJ3jmAeQQB5FITjlQK53Qw8Mh65fCJSNu7Fx/CjuJaRD1PbNPJPuWWzQ4GPJfhB1z/AKnDSbTRxIlCZxg1PIHQ3J5CfghWwfyTSvTlG3DAwdyVqDeV3iiiiimUFA686ycViiouBFFd8KFKuNyj2+C0XZUl1LLLY/WWohKR/Eitm+x4EPUcyFbHVPRY7hYS8TnxSj3VLHopQUQOwIquIYsPFXwm2Ja0OHJuNxj2+G0XZMl1LLTY6qWpQSkfxIpi4haIm8PdeSNMzZCZSmm23W5KUbEupWnOQMnorcn92tzhHcbXauN+m515wIiJgSVqPutrUkpQs+gWpJr0vx74XS9daZjXSwRku322bglnICpLJ5qbB/ED7yfP3h3FY9Zyp9LWRwyZMcDn38N960Keh56nfI3NwOndv4XjOrR+j7qmBpbjnbnbky0WLghVuEhfWOp0jasHsCoBJ9FGqylMPQZjkSa0uNIbUUrZfSW1oI7FJwRXOBFm3KaiJao78qUo4Q3FQXF57EBIJrSqYmTwujcciEnC90UgeBmCvT30t9MM+w2DWDTW19DirZJIHVJBcbz8CHB868+8P5v1dxZ0vOzgM3aKsn08VIP8jXprjvNnSfokWl7UUVyNeZD0Dx2HhhaHwklzPryUT8a8kwnzFucWUk4LL6HAfyqB/pWNyFifQGJ3AuC0OU7Nqg9vGxXqL6YkUCBpGWB9x+Wxn91tX9DXlYV61+l88hzRGljy3uXF5wfDwR/5FeSqL/ThP0DAe/5KHyv/ALl3l8IooorcWaiiiiouBOXDVHtuqZ+n1H3LzaJkHHmvwi43/wBbYpg1Sz9bexz3VI8G+WWBJdcP+pkpQWg6f2dzakKPYOZ7UrcNJIicZNLPnp9ZsIPwWrYf5KpovdskO6O04pExiI3CXNgLkSSQhBbnENjkCee8jpgAqzyrHqRhqgRxt9/wFpwdKAg8P1+SqpuEZ5tmVGfQpp5sKStChzSodUn4Efyopg1I2HZrMxKSFyIbTr3PPvHKM575SlJ9c+tFaOAygOKSD+bJAWtYEp+vRhczx9pDBjgY3Y57++zbnOO3XlmrOsxQNMShhr/TFmz7OAI+32lePC9M5z61XFhQh955rxPtJUNxtHIE7sJVj5pSoeucd6abJOkK0jqFRixoqIyoc5DMZJCElqYN55knnvB8gCnHKs/lBmLTu+U7ROsLePwlXVmTxBv5V976yk5/5qqh6ZOIMcReK+o2R0+sXlj4KVvH8lUt1o05vE09w+EjMLSOHeUUUUUZDRWcVijtUXAnrhHBemcTEuxUFyTDt8yWwkDJLqWFBvHruUCPhSiq1TmtORr08wW4kh5cZta+RWtCUleB5DcAT5nHWpPReq5uitaw9RQWUPrY3JWwslKXUKGFJJHTl0PYgVIcROIE/iDqRq4yYjcKNHa8GNDbXuDYJyok4GVKPMnA6CkbTCpJA6BAz7LXyt5pu8RgsT0gTl42Shjl8a9kcCOJruq+HsqJflKRKsLSEyLg6fcdZwdq1HsoBBCvMAHua8dsMPypTcaMy4886sNttNp3KWonASB3JNemrhY08HPol3WG+tAvl6AYklJz9q6NuxPmENhfPzye9Z3L8cU0bIHddxFu7tPhZOclOfG50g6oGf2V+ezae1BHRKci2m7MkAofU21IBHbCiDWtM1HobRsNbk27WGyNpHNKVtMqP7iPePwANfPBK1NpKWVqbSf1UEpH8q4YAVvwMn9bv/Gs4f0qNHTHD2W/aaPLvERi/iro498XbZxEmW+z6bEj6oty1vKkPILftLqhtCgk8wlKcgZ5ncTgVS6+TSj32k1YGk+DWvtXRjPj2g2y2ISXHLjdMx2koAyVAEblADJ5DHrSEsIDqg2sOIBISvGNwzyOO2eteioWU8Mf08BuG+evasmqdLI7nZRqr7+lHqVu46k0xpxpwKNutiZL+D0cfSkgfHYhJ/eFUFWSpSjlRJPmTmsUSipW0sLYW8EOomM8hkPFFFFFNIKKKKKi4pzRYUeJWnAn731rFx/zk1aF7dETTjBR4Q3Xu9jEkAxi37SjIdz2zjHrVfcMo3tfGjSjHb61YWr4IVvP8kmnDUE117h/plbcSLMEtc+4uMSkkoV4s8+Gcgg5GwnyKQrPKsetGKpYN/3LTpcoXHfBIepHGpF/WrbJ9o2jx/HAwVY5bO+zbtxnt05Yorrv7fsdzajLWSuLDaaWQMc8FWPTCVJHpjFFakOTAs+UHGVDWt5xMGJJadLbrYSpK0nmlSTyI+YqxbCEXKbMhx04Zvlnmx0Nc8MvpSHS2P2dyApPovHaqusD5VbFNYz4a+fwPP8AzzTvpG5rtdyTLwpSobjVxbB7+Er7QD4tKc/4aWq2Y4cQ1tv3TFO7BLhOm/suGv1GXqC33wfdu1qiTM+a/DDa/wDqbNKtWJri0hjSyo7Xvfo/dXoII7xJH28dXw+8PnVd12geHQgDhl+Pay5VtLZTfjs+6KKzyrFOJZFHQZoo5YwRUUWxLgT7eUi4QZMQqAUn2hpTeQeYI3AZFblh05fdUXBMLT9qk3F49QwjKU+qlfdSPUkVYOk+Ouo7LDZtmoYjGora0kIQmTgPISOQAWQQrA/EPnVpW76Q3D72MBUO624jmY6YaVDPoUKx/lWJVVtdDcNgxd4Nx6WutOnpaWSxdLbuI2FI8JODMTRC279e1tTtQFOEbObUPPIhGfvL7FfyHmah498QWNYa1btFpfDtptG5tLiDlL755LWPMDASD6E96keIvH6ZqK2O2TSUaRa4TySh+W8oCQ6k8ilIScNpPc5JI5cqpTp0GPhS/JfJ87pjWVvX4DsRq6ribGKam6vE9qsPh/wxY1VYpOp9Q6ohac09Ff8AAXKkY3vLABUlsEgcgRz58z0NOA4g8IOHKgOHOkFaiuzfIXm852pPmgEZ/wCFKPjVHqccW0hC3FqQ3nYkqJCM9cDtn0rhWnLQmdxMzyW/8RkPO2ZSLKoRNAjaAe3U/gJz1lxV11rtxQv19e9lJ5QYv2McfFA+9+8TSZRWe1ORQxxNwxtAHcl5JHSHE83KxRRRREMooooqKcEUUUVFAnbheRD1Tc9RLH2dks02fnyX4Rab+ZW6KmdTunT9ziQXk5YsFit8Nxknk/IWgvBk+m9xS1julsjvXfw3saZWi0w3sIOqL3HtylHliFE/vMpf5eSAfhSpxBvqr5e3Jhwgz33bs4jv9srDKf3WENf8R86xf9WrPYMt/wDoLTH8dON74JZuE5b8KZLfdUt9YUta1cytSupPzOaKiLq8EW8tgk71AfLrRWhM7MAJaFuVytSxyPCnlokhLox8xzH9aboEpMK4sTFJC0Nr+0b7rQRhQ+aSR86QELU26lxJwpJyKcoz6X4yHk/dUO3LFXgIc0sKpMMLg4K3GWGrpb40F94Fu4xjpuU8roJDY8WA+fzJ2pz8aqJ1l2PIcYkNqbebUUOIUMFKgcEfIg0/aTlMz7e5ZbhIMdmU2iC48eXgKCt0WR/u3DsJ/CtNaWuoEiV4eqXI/gynnVQruwBjwJ7Ywsn0cACx5+9WfSu5icxO0Ox+PIdqcqBz0QkHDe/NJdZAJIABJPIY71s21mJIvUSPPkezRXHkoee/2aScFXypq+pG7fDEi9O6cZZhMFbLtsntOvSXgU7ApKVKKwSCTyT1J5VoS1DYzY6pKOEvzCTFoU24pC0qSpJIUlQwQfIjtWKtCZpvR9x1BPk3y+x4Pt0555m4xLozJSUuOktgx0pylOCMqUtOCTnpWs5p1t+2+yfXej0ui3qjgB+Ig+0h1J2Fwf8AxoCvFyeZUkE7iKAK9htcIxpHhVxXNpl59zw47Lry8Z2tIKzj4Cm3UmntL2abaERr57TGeeKJciLIallTQKMvoQjGzO5YDa/e9wHvUnohjRsXiPNlOamcj2qI+gRXJchyCqUwXAFlZbSVZCQD4Y27s9QAaIaoYC9oPp5IYgOPC4j1VecwcEYNFWXbNCaalahhWy43qM9OeQ4pyPAu8fC1KkhDex1WUbg0or8PJUrAHLNSE3Q+jbfw8lx51zsyr3BbdcMyFeG1uqWFO4Q4xkhSTsaSnYd4Lhz90ihnlCIEDPNXFHIQTkqkrsejyI60okx3mVKGQl1soJHmAR0qZcg6UVZrAW73OTPkvrbu6HYo8KG3vASttQ5uHaSSPTtVpyNNaRuymrob1YL2iHbhGS1O1YWw6/7SvcVOuBLnJlSFDahKCcjnjBtNWNiIuCqx05eDYhUktpxtCFuNrQladyFKSQFDJGQT1GQRn0NYcbcZeU082ttxBwpC0lKknyIPMVZczTMLU2l7RGb1Vp2O7b7ZJt7KHLqyjxZSZjq0t5WQfDU24VBw4BwO5xW9xXsmmEKvd9jSIq7i/LQ5HkM36PM9tKiA4PZ2gS0hI94LKs8sHmrAq2uaXhlszf5XTTODS66qSim9nTGnL5q2zWjSuoX1MSIKZFymXVjwEQnEoUuQQBkqQhKSQRzPTnTDduGunUziq16ts0ZlURwNsTL5EdcVKBPhJK0YSG3UALz+ocpJzjJHVkbbB2V+5UFO9wuFV9BIAySAPWrOk8NtNu22AbfrextLSoCbLkXaOtpxBQCXWm04WkIcy2UKypXJY5Zx3foNardF8CFdLOi8xVNOsXJzUUJbUtW4B1KWDkIQlKlFKlKJO3mPewKGvi4KwpJL5qqwQRkEEeldkdh+XMZiRWlPSHlpaabSMla1HCUj4kgVv6kVHVrK6mHL9sje1uhmRhI8VsKIQr3QBzSB0Ap14X2iVE8bXDMT2mbHfTbdPxSM+13V0YbwO6WkkuKPY7aJNUCOLnOP3VYoscmBOcyG1ZbXMt0KSlDNqijR8KSk8jJdBfusoHyQ2Fpz8Kou7z/re/yZraQ20459k2o4DTYwEJ8hhISPlVj8RLrFstnY0zapYksQW3LYxJ6mS54m6fL9fEeAaSe6W11VT7gbj+Io5bSCR086S5OiIaZDx3+/G6arHgkMHBQ12eC5KWknkhPP4n/0UVouLU46pxXVRyaKM43N1VosLLjU1YpeFKhOKACveQcd/KoWuSFqbcStBIUk5BHausdhN1HtxCysO1S24txQqQQYzgLD6PxNLGFfwHP4gVYqJjVwts568NqeDSBbdRtt81LaQraxcUea2yAFeYx51UsCU3OgBQUArn4iD2IHn686foN0kwJNtvdtYD8uSkIUkJK/EVtS240tOfeQsIO4ftJNcrohIA9uu9+Q7FykkLCWlKd+skzTt9etk0pWpAC23mzlD7ahlDiD3Socx8x2qNwM9KtW4Wi3XbT8eC4sxLY4vFomyDuNqfX7xgyFDqyo80OdO/nVaXG3TrTdX7bcoy40uOsodaWOaT/UdwehFXo6oSjC7rDf+exUqacxm40K6m5Ehph5lp9xDT6Ql1CVYDgBCgFDuAQD8RXSQOnKs1inbJUlZ6VuR7XcprAciQn3kHfzbTu+6ElXTy3J/iK06YrNMgJsbrNwlux2WESCpLD2155TqWw2G08t21Te47iE4+VCle5rbtCtE0ONitp6/wCt9LsRov6QzIy1x1xwwhfvR0JVs2AkcvuggpPTHOlhUGQiCmaphQYLhaC8ct4SFY8+hB+dTlyvVnutxiF+2yG4TSZDamkLSVgOKUUqTnluTuBweWR5VIi6WC5R1M3CTLVFYDj7rj4aZfcUY4ZaSw2gkKUkoSolRxy5+oGuMYBwZnWyMQH5YsknKStCihxKkqHVKgQR8jXEpyckZPnThK/R2+XG2CM5IaMuclMoypCVvtNhARgKIPunaVZUeRV0xWw9c+HtzZfeNnnQVIjbUNNLZaJ98KATgHe4EgtlRwVBW4+8MG/PkWu0qvNX0cEnsSZMZqQ2w8toSWiw8E/6xskKKT6ZSk/KutLL/sipIju+AFbC8EHZu8t2MZ9KcFXjh+5dUzHLFdEFLe0NstsBkKBJSpTecLwClJyRu2BR5qIrR1BeNPT7cW7VBmNyXXGlvOvNMsoOxKwVJba90Fe5JUAAB4Y6k10SuJFmkLhjAHWUNa7pLtE5cuEUBxcd6MrencNjram18vPao4PY86LfdrnaWpDdsnvxEyW/BfDKtvio/CrzHM1p0UYsab3CFiPArAAT0AFY2p8hXKt2z2i53++xbLZYLs2fKWG2Y7QypZ/oB1JPIDJNdcQ0XOigBJsFuaU0zcNYaqj2K3Fttbm5x6S8cNxWUjLjzh7ISnJPyHU1b8q6NWKyWuTpptxgyGl2bRrTw2rbZcXsk3h0dnHVEpR5DOOSa5WjTlosWkptrZWufZGXAnUNzhKwq/Sm/eTa4iz0joPN13pyJP6opSu9+mXeRetUXqF7JcIbamkNqbLXguFC2WmG0ZIQ00HUhI77FKPU4wppDVSZdUb9/jxy1YmCnbnqd77/AAVe3+czcr86uECILAEaGjrtYb91HzOConzUT3pZu0k7RESfdzuUM9//AH+lbkh9MSKcH3RySPPl0pfWtS3CtRyonJNabzgbgCTYMTsRWKKKKAjooooqKLagzXIUnekkoPJafMU7227pbhj3S/FKvFSEuFtbasYKkKGdpxyIwQeWRyGK+rfttyXAdKVJ3sr+8nyPmPWixvHVdohPYes3VXTFucexQXmhHtvsIiMxZMSVIU628haispWEA4I3KwrG4KyQAlNb91tVsudiSi5TFu22PhmJez9pItRIymPNA5rZORsdHYg+lV1abiyhs4K1RnShRUzje2tJJStOeWQSRg9QSOXI002+dLiXN+52S8tzJTu7clxSQtYURlDrbhT4iDjmnCvQ0nPSljsbTn2734hMRVAcMLhklW9WK6afuIh3SOEKWne062oLafR2W2sclJPmPnio/FWvCehS4xsjVtZY8Y716UuylNMuKPVyA+rBaX+wTjPLJFLs/QRly329KvSH5bXN6xXFIYuLHwScB5P7SOfpTENeOrLkfb9fHegy0Z60eY3vt7kk0VzeZejyVx5DLjLzZwtp1JSpJ8iDzFcK0Qbi4SRFsiijvRRUVVjtjr8azRWKiizRRRUXUUV2R48iXMbiRGHZEh07W2WUFa1nyCRzNWHauGAg3CM1riRLjzX8GPpi0IEm7SvQoGUx0/tOcx5UCaoZD1jn2cUSOF8h6ISjpfSd81hejbbHEDqkJ8V+Q6sNsRWx1cecPJCB5n5Zq5LBY7FYtLuN2i4vsWKWVRbjqhtPhS78oAlcO2pVzbjjB8R89gSeya4XObbLVARpqVZ2JIYWHWtBWBxb7DSx0du0pHvPuDr4YOB0JSKVb3dZt2ubN21RqNu3z4xSUIaW3vYCM7GmGWVr8JtIPJACeecq71lSSSVRscm79fjx4aLGMpxfV299vgpi5XeDqq3NNhmzKtCrdJgwLbAmrjsxWm1h0IQHEgknajcspKispUQpKsVVF5vhmwiy2j2WElXjrDr6nXX14CQtxasblBPIAABIJwOZJ77/AHWNLIbZ8X2OOVrDsnHiPLWcuOuY5BRKUgJHIBIHM5JRbhcFTHNqBsaT0Hc+pp2GFsDbnXgEs+R0rstF0zJSpT+88kjklPlWvRRVSbm5RALCwRRRRXF1FFFFRRFFFFRRbMOc9Cd3IO5B+8g9DTLGmxpzZLSQOeVNE8x6fClGuSFrbWFtqKVDoQaLHKWZcEKSIO8U/R7rPhN+yIdS9FzziyU+Iyr9xXT4jB9RTbD1hGuMRi3X2KzLZa/wWbi6vcx6sS05cax2C9yfWqri3vICJqSSBycQP8xUmh5t1IWytKh5pNXkginHf7qjZZIT3K535UO4xWo86XCuzKuTMPVoDL49GLk1lK/TcflUFd9DWNlJeko1BpXdzSq4RfrCEfyyWO3qQaQIdynwVq9kmOsoc5LRnKFfmQQUq+YNTdp1nc7aT7H7TBJBK12mQqLnHMkt+80rl+yKR+kmhzidv49iU19RHLlIN/Puttvh7d52VWC6afvye31fcmt5/wB24UqHwxWvJ4ea8if4+jr2B5oiqcH8U5FTzeqHbphyZbtM6iRyK1TrShuU0O5X4RSogd1oKgO4FYgaisDkx8I0g7ERHaU+6u2XaaxtQCBlKApW7mrscAZOcV0VNS3Ii/l+x8Ln08DtDbfgflKg0lqsr2jS17KvL2B3/wCtSEbhvxAmc4+ir4R+JcRTY/irAp8Xd7W2yoJi6oVhsSQRqyVsMcjPjfczj9nGag5uqNOpkx0K0Yu4oksCQyu6Xmc+VIJI95G5OOaT1OCMHOK4K6odozf/AGXTSQjV2/RRH9m15h+9qG76b08jubndWgv/AJbZWo/wphsvDzTslPjRP0l1kU81G1Q/q6Cn88uR29Qmul3Uz1n2vwrXpTS7ZSVNuQrMh2U8OxbDxUoJ8lrKQe2aXrtr26XhW2aqTdCn7q7zIVKA+DIKWU/DYal6qbjYb3kVLU8fDe+5WZGnQbPFfh224QbO0kYft+hkiRJI/DJuz3uNjz2n5UrzeIEK022RatOsR7dGeB9ojWZ5e+T5+1XBWHXvVLW1J/FVdz7tcLohInTHXUJPuMckstj9lAwlPyFaSnmWW1qecCRjkT3NFi5OaOlIb73rn3ocla45MFt7/CmpV6uM6EmEqS3FhD3hCipDLCR5lCfvH1VlXrULJlRoLIK1jOMhCRgmouXehkphox+2rt8BUQtxbrhW4oqUepJpsytYLMQGxOebvWzNuD81fvna32QDy/8A7WpRRSxJJuUwAALBFFFFcXUUUUVFEUUUVFEUUUVFEUUUVFEVyQ4tte5taknzBxRRUUW+1eJCMeIlLnPO7oa3E3eKtsIVvRjpuGcfw+VFFEErghmJpXe1Ma8VDrEoIcQdyVJXtUk+YPUGphF/kOAGVFts1f8AtZEcKV8TtICvmDnvmiijWD83BCJLcgV2q1PdihSA+BIU8HVSP1sAf4ePu7c88Yx26cq6BfZDK1ORY1vgrV952PHCVfLJIT8gMdsUUVBEzsXDI7tUY9PbcdW9Il+I8tW5bji9ylHzJ6k1ruXaGhv3S44vP6owP50UVV8hbkFdsYOZWi9eH15DSEtjz6mtBxxx1e9xalK8yc0UUEuLtUUNA0XGiiiqqyKKKKiiKKKKiiKKKKii/9k=" alt="آثر للتصميمات">
+<p class="t">نُور رمضان برو — من آثر للتصميمات</p>
+<p class="c">تصميمات تعليمية ودعوية تترك أثرًا 🌙<br>للطلب والاستفسار واتساب: <a href="https://wa.me/201031028345" target="_blank" rel="noopener">01031028345</a></p>
+</div>
+</main>
+
+<nav>
+<button data-s="s-home" class="on"><span>🌙</span>الرئيسية</button>
+<button data-s="s-worship"><span>🕌</span>عبادتي</button>
+<button data-s="s-adhkar"><span>📿</span>الأذكار</button>
+<button data-s="s-recipes"><span>🍽️</span>الوصفات</button>
+<button data-s="s-challenge"><span>🏆</span>التحدي</button>
+<button data-s="s-health"><span>💚</span>صحتي</button>
+<button data-s="s-lastten"><span>✨</span>العشر الأواخر</button>
+<button data-s="s-more"><span>📝</span>المزيد</button>
+</nav>
+
+<script>
+const KEY="noor-ramadan-pro-banati-v1";
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.days=S.days||{};S.moons=S.moons||{};S.ajza=S.ajza||{};S.cooked=S.cooked||{};S.chal=S.chal||{};S.shop=S.shop||{};S.duas=S.duas||{};S.charity=S.charity||{};S.lastTen=S.lastTen||{};S.recipes=S.recipes||{};
+let curDay=Math.min(30,Math.max(1,+S.curDay||1));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let saveT;
+function save(){S.curDay=curDay;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ const el=$("#saved");el.textContent="✓ محفوظ تلقائيًا";clearTimeout(saveT);saveT=setTimeout(()=>el.textContent="",1600);progress()}
+function count(o){return Object.values(o||{}).filter(Boolean).length}
+function progress(){const d=count(S.moons),q=count(S.ajza),c=count(S.chal),r=count(S.cooked);
+ const all=Math.round((d+q+c+r)/120*100);
+ $("#pAll").textContent=all+"%";$("#bAll").style.width=all+"%";
+ $("#pDays").textContent=d+" / 30";$("#bDays").style.width=(d/30*100)+"%";
+ $("#pQuran").textContent=q+" / 30 جزء";$("#bQuran").style.width=(q/30*100)+"%";
+ $("#chalPct").textContent=c+" / 30";$("#chalBar").style.width=(c/30*100)+"%"}
+/* nav */
+function go(id){$$("nav button").forEach(x=>x.classList.toggle("on",x.dataset.s===id));
+ $$("section").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.s));
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+/* simple fields */
+$$("[data-k]").forEach(el=>{el.value=S[el.dataset.k]||"";el.addEventListener("input",()=>{S[el.dataset.k]=el.value;save()})});
+/* moons + ajza */
+function tiles(id,store,cls,icon){const box=$(id);const pastels=["#fdeef3","#f0e2f4","#fdeadb","#fde7ef","#f6e8f2","#fbeedd"];
+ for(let i=1;i<=30;i++){const d=document.createElement("div");
+  d.className=cls+(store[i]?" done":"");d.innerHTML=icon+"<small>"+i+"</small>";
+  if(!store[i])d.style.background=pastels[(i-1)%pastels.length];
+  d.onclick=()=>{store[i]=!store[i];d.classList.toggle("done",store[i]);d.style.background=store[i]?"":pastels[(i-1)%pastels.length];save()};
+  box.appendChild(d)}}
+tiles("#moons",S.moons,"moon","🌙");tiles("#ajza",S.ajza,"juz","جزء");
+/* day model */
+function day(){return S.days[curDay]=S.days[curDay]||{}}
+const DUAS=["اللهم اجعل صيامي فيه صيام الصائمين، وقيامي فيه قيام القائمين، ونبهني فيه عن نومة الغافلين.",
+"اللهم ارزقني فيه الذهن والتنبيه، وباعدني فيه من السفاهة والتمويه، واجعل لي نصيبًا من كل خير تنزل فيه.",
+"اللهم ارزقني فيه رحمة الأيتام، وإطعام الطعام، وإفشاء السلام، وصحبة الكرام.",
+"اللهم قوّني فيه على إقامة أمرك، وأذقني فيه حلاوة ذكرك، وأوزعني فيه لأداء شكرك بكرمك.",
+"اللهم اجعلني فيه من المستغفرين، واجعلني فيه من عبادك الصالحين القانتين، واجعلني فيه من أوليائك المقربين.",
+"اللهم لا تخذلني فيه لتعرض معصيتك، ولا تضربني بسياط نقمتك، وزحزحني فيه من موجبات سخطك.",
+"اللهم أعني فيه على صيامه وقيامه، وجنبني فيه من هفواته وآثامه، وارزقني فيه ذكرك بدوامه.",
+"اللهم ارزقني فيه رحمة الأيتام، ووفقني فيه لطاعتك ومرضاتك يا أرحم الراحمين.",
+"اللهم اجعل لي فيه إلى مرضاتك دليلًا، ولا تجعل للشيطان فيه عليّ سبيلًا، واجعل الجنة لي منزلًا ومقيلًا.",
+"اللهم اجعلني فيه من المتوكلين عليك، واجعلني فيه من الفائزين لديك، واجعلني فيه من المقربين إليك.",
+"اللهم حبّب إليّ فيه الإحسان، وكرّه إليّ فيه الفسوق والعصيان، وحرّم عليّ فيه السخط والنيران.",
+"اللهم زيّني فيه بالستر والعفاف، واسترني فيه بلباس القنوع والكفاف، واحملني فيه على العدل والإنصاف.",
+"اللهم طهّرني فيه من الدنس والأقذار، وصبّرني فيه على كائنات الأقدار، ووفقني فيه للتقى وصحبة الأبرار.",
+"اللهم لا تؤاخذني فيه بالعثرات، وأقلني فيه من الخطايا والهفوات، ولا تجعلني فيه غرضًا للبلايا والآفات.",
+"اللهم ارزقني فيه طاعة الخاشعين، واشرح فيه صدري بإنابة المخبتين، بأمانك يا أمان الخائفين.",
+"اللهم وفقني فيه لموافقة الأبرار، وجنّبني فيه مرافقة الأشرار، وآوني فيه برحمتك إلى دار القرار.",
+"اللهم اهدني فيه لصالح الأعمال، واقضِ لي فيه الحوائج والآمال، يا من لا يحتاج إلى التفسير والسؤال.",
+"اللهم نبّهني فيه لبركات أسحاره، ونوّر قلبي بضياء أنواره، وخذ بكل أعضائي إلى اتباع آثاره.",
+"اللهم وفّر فيه حظي من بركاته، وسهّل سبيلي إلى خيراته، ولا تحرمني قبول حسناته.",
+"اللهم افتح لي فيه أبواب الجنان، وأغلق عني فيه أبواب النيران، ووفقني فيه لتلاوة القرآن.",
+"اللهم اجعل لي فيه إلى مرضاتك دليلًا، واجعلني فيه من عبادك الصالحين، وارزقني فيه ليلة القدر.",
+"اللهم افتح لي فيه أبواب فضلك، وأنزل عليّ فيه بركاتك، ووفقني فيه لموجبات مرضاتك.",
+"اللهم اغسلني فيه من الذنوب، وطهّرني فيه من العيوب، وامتحن قلبي فيه بتقوى القلوب.",
+"اللهم إني أسألك فيه ما يرضيك، وأعوذ بك مما يؤذيك، وأسألك التوفيق فيه لأن أطيعك ولا أعصيك.",
+"اللهم اجعلني فيه محبًا لأوليائك، ومعاديًا لأعدائك، مستنًا بسنة خاتم أنبيائك.",
+"اللهم اجعل سعيي فيه مشكورًا، وذنبي فيه مغفورًا، وعملي فيه مقبولًا، وعيبي فيه مستورًا.",
+"اللهم ارزقني فيه فضل ليلة القدر، وسيّر أموري فيه من العسر إلى اليسر، واقبل معاذيري وحط عني الذنب والوزر.",
+"اللهم وفّر حظي فيه من النوافل، وأكرمني فيه بإحضار المسائل، وقرّب فيه وسيلتي إليك من بين الوسائل.",
+"اللهم غشّني فيه بالرحمة، وارزقني فيه التوفيق والعصمة، وطهّر قلبي من غياهب التهمة.",
+"اللهم اجعل صيامي فيه بالشكر والقبول، على ما ترضاه ويرضاه الرسول، محكمة فروعه بالأصول."];
+const ADHKAR={
+morning:{label:"أذكار الصباح",items:[
+["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1],
+["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",3],
+["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",3],
+["قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",3],
+["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده. ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",1],
+["اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور",1],
+["اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",1],
+["رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا",3],
+["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",3],
+["حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",7],
+["سبحان الله وبحمده",100],
+["أستغفر الله وأتوب إليه",100],
+["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",10],
+["اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا",1]]},
+evening:{label:"أذكار المساء",items:[
+["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1],
+["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",3],
+["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",3],
+["قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",3],
+["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها. ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",1],
+["اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",1],
+["اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",1],
+["رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا",3],
+["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",3],
+["أعوذ بكلمات الله التامات من شر ما خلق",3],
+["حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",7],
+["سبحان الله وبحمده",100],
+["أستغفر الله وأتوب إليه",100],
+["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",10]]},
+prayer:{label:"أذكار بعد الصلاة",items:[
+["أستغفر الله",3],
+["اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",1],
+["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون",1],
+["سبحان الله",33],
+["الحمد لله",33],
+["الله أكبر",33],
+["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1],
+["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1],
+["قل هو الله أحد، وقل أعوذ برب الفلق، وقل أعوذ برب الناس",1],
+["اللهم أعني على ذكرك وشكرك وحسن عبادتك",1],
+["اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد",1]]}};
+const RECIPES=[
+{i:"محشي كرنب وورق عنب",s:"فول بالزيت الحار وبيض مسلوق",d:"قطايف بالمكسرات",ing:"كرنب، ورق عنب، أرز، طماطم، خضرة محشي، بصل، بهارات",steps:"اخلط الأرز مع الخضرة والصلصة، احشِ ولفّ، ورتّب في الحلة واسقِ بالشوربة واتركه على نار هادئة حتى ينضج."},
+{i:"ملوخية بالأرانب وأرز بالشعرية",s:"جبنة قريش بالطماطم وخيار",d:"مهلبية بالفستق",ing:"ملوخية، أرنب أو فراخ، ثوم، كزبرة ناشفة، أرز، شعرية",steps:"اسلق اللحم واعمل شوربة، أضف الملوخية دون غليان زائد، واختم بطشة الثوم والكزبرة."},
+{i:"فتة لحمة بالخل والثوم",s:"زبادي بالعسل وموز",d:"خشاف بالتمر والمكسرات",ing:"لحم، أرز، عيش بلدي محمص، ثوم، خل، صلصة طماطم",steps:"رتّب العيش المحمص ثم الأرز، اسقِ بالشوربة، ضع اللحم وصلصة الخل والثوم على الوجه."},
+{i:"فراخ مشوية في الفرن وبطاطس صينية",s:"شكشوكة بيض بالطماطم",d:"عصير تمر هندي",ing:"فراخ، بطاطس، بصل، طماطم، ثوم، ليمون، بهارات فراخ",steps:"تبّل الفراخ بالليمون والبهارات، رتّبها فوق البطاطس والبصل واخبز حتى تتحمر."},
+{i:"كشري مصري بالدقة والشطة",s:"فول بالطحينة وسلطة بلدي",d:"أرز باللبن",ing:"أرز، عدس، مكرونة، حمص، بصل مقرمش، صلصة، ثوم وخل",steps:"اسلق كل مكوّن على حدة، رتّب الطبقات، وقدّم مع الصلصة والدقة والبصل المقرمش."},
+{i:"بامية باللحمة وأرز أبيض",s:"بيض أومليت بالجبنة الرومي",d:"كنافة نابلسية",ing:"بامية، لحم، طماطم، بصل، ثوم، كزبرة",steps:"شوّح البصل واللحم، أضف الصلصة والبامية واتركها تتسبك، واختم بطشة ثوم وكزبرة."},
+{i:"مكرونة بشاميل باللحمة المفرومة",s:"تونة بالليمون والبصل الأخضر",d:"سلطة فواكه",ing:"مكرونة قلم، لحم مفروم، لبن، دقيق، سمن، جبنة موزاريلا",steps:"اعصج اللحم، حضّر البشاميل، رتّب الطبقات واخبز حتى يحمر الوجه."},
+{i:"سمك مشوي وسلطة طحينة وأرز صيادية",s:"بطاطس مهروسة بالزبدة",d:"عصير كركديه",ing:"سمك بلطي أو بوري، ردة، ثوم، ليمون، كمون، أرز وبصل",steps:"تبّل السمك وغلّفه بالردة واشوِه، وحضّر أرز الصيادية بالبصل المحمر."},
+{i:"مسقعة باللحمة المفرومة",s:"لبنة بزيت الزيتون والنعناع",d:"بسبوسة بالقشطة",ing:"باذنجان، بطاطس، فلفل، لحم مفروم، صلصة طماطم، ثوم",steps:"اقلِ الخضار، رتّبه مع اللحم المعصج والصلصة، وادخله الفرن حتى يتسبك."},
+{i:"شوربة عدس وسلطة وبطاطس محمرة",s:"فول بالسمن البلدي",d:"جلاش بالمهلبية",ing:"عدس أصفر، جزر، بصل، ثوم، كمون، ليمون",steps:"اسلق العدس مع الخضار واخلطه، تبّل بالكمون والملح وقدّمه مع عيش محمص وليمون."},
+{i:"كفتة مشوية وسلطة بلدي وطحينة",s:"عجة بيض بالخضرة",d:"عصير سوبيا",ing:"لحم مفروم، بصل، بقدونس، بهارات كفتة، طحينة وليمون",steps:"اعجن اللحم مع البصل والبهارات، شكّل أصابع واشوِها على الفحم أو في الفرن."},
+{i:"فاصوليا بيضاء باللحمة وأرز",s:"جبنة بيضاء وبطيخ",d:"قطايف بالقشطة",ing:"فاصوليا بيضاء، لحم، طماطم، بصل، ثوم",steps:"انقع الفاصوليا واسلقها، أضفها لصلصة اللحم واتركها تتسبك على نار هادئة."},
+{i:"رقاق باللحمة المفرومة وشوربة لسان عصفور",s:"زبادي وخيار بالنعناع",d:"أم علي بالمكسرات",ing:"رقاق، لحم مفروم، شوربة، سمن، لسان عصفور",steps:"بلّل الرقاق بالشوربة ورتّب الطبقات مع اللحم، واخبز حتى يقرمش الوجه."},
+{i:"فراخ محمرة وملوخية وأرز",s:"فول بالبيض",d:"مهلبية قمر الدين",ing:"فراخ، ملوخية، ثوم، كزبرة، أرز، سمن",steps:"اسلق الفراخ ثم حمّرها في السمن، وحضّر الملوخية بشوربتها مع طشة الثوم."},
+{i:"طاجن لحمة بالبصل وأرز معمر",s:"بيض مسلوق وجبنة مثلثات",d:"كنافة بالمانجو",ing:"لحم، بصل كثير، أرز، لبن، قشطة، سمن",steps:"شوّح اللحم مع البصل حتى يتكرمل، واخبز الأرز المعمر باللبن والقشطة."},
+{i:"جمبري مشوي وأرز بالخلطة",s:"شوفان باللبن والتمر",d:"عصير قمر الدين",ing:"جمبري، ثوم، ليمون، كمون، أرز، مكسرات وزبيب",steps:"تبّل الجمبري واشوِه دقائق قليلة، وحضّر الأرز بالخلطة مع المكسرات المحمصة."},
+{i:"لوبيا باللحمة وأرز بالشعرية",s:"فول إسكندراني بالطحينة",d:"زلابية بالعسل",ing:"لوبيا، لحم، طماطم، بصل، ثوم",steps:"اسلق اللوبيا نصف سلقة، أكمل نضجها في صلصة اللحم حتى تتسبك."},
+{i:"جلاش باللحمة المفرومة وسلطة زبادي",s:"بطاطس محمرة وبيض عيون",d:"بسبوسة بالمكسرات",ing:"جلاش، لحم مفروم، سمن، لبن وبيضة للوجه",steps:"رتّب طبقات الجلاش المدهونة بالسمن مع اللحم، اسقِ باللبن والبيض واخبز."},
+{i:"بط محمر ورقاق وشوربة",s:"جبنة قريش بزيت الزيتون",d:"قطايف بالجبنة الحلوة",ing:"بط، بصل، بهارات، رقاق، شوربة بط",steps:"اسلق البط مع البصل والبهارات ثم حمّره، واستخدم شوربته في الرقاق."},
+{i:"كوسة بالبشاميل",s:"تونة وسلطة خضراء",d:"أرز باللبن بالمكسرات",ing:"كوسة، لحم مفروم، بشاميل، جبنة",steps:"شوّح الكوسة، رتّبها مع اللحم والبشاميل، واخبز حتى يحمر الوجه."},
+{i:"شوربة خضار وفراخ مسلوقة وأرز",s:"زبادي بالشوفان والعسل",d:"سلطة فواكه بالعصير",ing:"خضار مشكل، فراخ، أرز، ليمون، بقدونس",steps:"اسلق الفراخ مع الخضار، قدّم الشوربة خفيفة مع الأرز وقطرات الليمون."},
+{i:"مكرونة بالصلصة وكبدة إسكندراني",s:"فول بالليمون والكمون",d:"كنافة بالقشطة",ing:"مكرونة، كبدة، فلفل حار، ثوم، خل، ليمون",steps:"شوّح الكبدة سريعًا على نار عالية مع الثوم والفلفل، وقدّمها مع المكرونة."},
+{i:"حمام محشي بالفريك",s:"بيض بالبسطرمة",d:"مهلبية بالورد",ing:"حمام، فريك، بصل، سمن، بهارات، مكسرات",steps:"احشِ الحمام بالفريك المتبل، اسلقه بهدوء ثم حمّره في السمن."},
+{i:"طاجن عكاوي بالبصل وأرز أبيض",s:"لبنة وعسل أبيض",d:"جلاش بالمكسرات",ing:"عكاوي، بصل، طماطم، بهارات، أرز",steps:"شوّح العكاوي مع البصل، غطِّ الطاجن واتركه في الفرن حتى يذوب اللحم."},
+{i:"سمك فيليه مقرمش وبطاطس وسلطة كول سلو",s:"شكشوكة بالجبنة",d:"عصير مانجو",ing:"فيليه سمك، بقسماط، بطاطس، كرنب وجزر، مايونيز",steps:"غلّف الفيليه بالبقسماط واقلِه حتى يقرمش، وقدّمه مع البطاطس والسلطة."},
+{i:"فتة شاورما فراخ بالثومية",s:"فول بالزبدة والبيض",d:"كنافة نابلسية",ing:"صدور فراخ، عيش محمص، أرز بسمتي، ثومية، مخلل",steps:"شوّح الشاورما بالبهارات، رتّب العيش والأرز والفراخ، وغطِّ بالثومية."},
+{i:"محشي فلفل وباذنجان وكوسة",s:"جبنة بيضاء وزيتون وخيار",d:"قطايف عصافيري",ing:"فلفل وباذنجان وكوسة، أرز، خضرة، صلصة",steps:"احشِ الخضار بخلطة المحشي، رتّبها في الحلة واسقِ بالشوربة حتى تنضج."},
+{i:"لحمة بصلصة الطماطم وبطاطس بيوريه",s:"عجة بطاطس بالبيض",d:"بسبوسة بالقشطة",ing:"لحم، طماطم، بصل، بطاطس، لبن وزبدة",steps:"اطهُ اللحم في الصلصة حتى يطرى، واهرس البطاطس باللبن والزبدة."},
+{i:"فراخ بالكريمة والمشروم ومكرونة",s:"زبادي يوناني بالفواكه",d:"تشيز كيك بالتمر",ing:"صدور فراخ، مشروم، كريمة، ثوم، مكرونة، جبنة بارميزان",steps:"شوّح الفراخ والمشروم، أضف الكريمة والثوم، وقلّب مع المكرونة المسلوقة."},
+{i:"سفرة العيد: كفتة وفراخ مشوية وسلطات",s:"فول وبيض وجبنة وزبادي",d:"كحك وبسكويت وشاي",ing:"لحم مفروم، فراخ، سلطات مشكلة، طحينة، عيش بلدي",steps:"اشوِ الكفتة والفراخ، حضّر السلطات والطحينة، واجمع العائلة على سفرة واحدة."}];
+const CHALLENGE=["تصدّق اليوم ولو بمبلغ صغير","اتصل بقريب لم تكلمه منذ مدة","أفطر صائمًا أو شارك طعامك","احفظ آية جديدة وردّدها طوال اليوم","اترك عادة سيئة ليوم كامل","امشِ عشرين دقيقة بعد التراويح","ادعُ لشخص بظهر الغيب دون أن يعلم","ساعد في تجهيز الإفطار أو تنظيفه","اقرأ تفسير صفحة من القرآن","صلِّ صلاة واحدة على الأقل في جماعة","استغفر مائة مرة بتدبر","تصدّق صدقة سر لا يعلمها أحد","أصلح بين اثنين متخاصمين أو قرّب بينهما","زر مريضًا أو اتصل به للاطمئنان","علّم طفلًا آية أو دعاءً قصيرًا","قلّل استخدام الهاتف ساعة كاملة","اكتب ثلاث نعم تشكر الله عليها","أطعم مسكينًا أو ضع ماءً وطعامًا لحيوان","صلِّ صلاة الضحى ركعتين على الأقل","صلِّ الوتر قبل النوم بخشوع","اقرأ قصة من سيرة النبي صلى الله عليه وسلم","احفظ دعاءً جديدًا وادعُ به في سجودك","رتّب مكان صلاتك واجعله جميلًا","اتصل بوالديك أو ادعُ لهما بإلحاح","تبرّع بملابس لا تحتاجها","أفطر مع عائلتك دون هواتف","تدبّر آية واكتب ما فهمته منها","قم الليل ولو ركعتين قبل الفجر","سامح شخصًا أخطأ في حقك","اختم الشهر بدعاء طويل لنفسك وأهلك"];
+/* day pickers (synced everywhere) */
+$$(".daySel").forEach(sel=>{for(let i=1;i<=30;i++){const o=document.createElement("option");o.value=i;o.textContent="اليوم "+i+" من رمضان";sel.appendChild(o)}
+ sel.onchange=()=>{curDay=+sel.value;renderDay();save()}});
+$$(".daypick button").forEach(b=>b.onclick=()=>{curDay=Math.min(30,Math.max(1,curDay+ +b.dataset.dir));renderDay();save()});
+function checks(id,names,storeKey){const box=$(id);box.innerHTML="";names.forEach(n=>{
+ const l=document.createElement("label");l.className="chk";const c=document.createElement("input");c.type="checkbox";
+ const d=day();c.checked=!!(d[storeKey]&&d[storeKey][n]);l.classList.toggle("done",c.checked);
+ c.onchange=()=>{const dd=day();dd[storeKey]=dd[storeKey]||{};dd[storeKey][n]=c.checked;l.classList.toggle("done",c.checked);save()};
+ l.append(c,document.createTextNode(n));box.appendChild(l)})}
+$$("[data-d]").forEach(el=>el.addEventListener("input",()=>{day()[el.dataset.d]=el.value;save()}));
+$$("[data-h]").forEach(el=>el.addEventListener("input",()=>{const d=day();d.health=d.health||{};d.health[el.dataset.h]=el.value;save();healthSummary()}));
+$$("[data-r]").forEach(el=>el.addEventListener("input",()=>{S.recipes[curDay]=S.recipes[curDay]||{};S.recipes[curDay][el.dataset.r]=el.value;save()}));
+/* adhkar */
+let adhkarCat="morning";
+$$("#adhkarSeg button").forEach(b=>b.onclick=()=>{adhkarCat=b.dataset.cat;
+ $$("#adhkarSeg button").forEach(x=>x.classList.toggle("on",x===b));renderAdhkar()});
+function renderAdhkar(){const cat=ADHKAR[adhkarCat];$("#adhkarLabel").textContent=cat.label;
+ const d=day();d.adhkar=d.adhkar||{};const store=d.adhkar[adhkarCat]=d.adhkar[adhkarCat]||{};
+ const box=$("#adhkarList");box.innerHTML="";let doneN=0;
+ cat.items.forEach((it,i)=>{const target=it[1];let n=Math.min(target,+store[i]||0);if(n>=target)doneN++;
+  const card=document.createElement("div");card.className="dhikr"+(n>=target?" done":"");
+  const txt=document.createElement("div");txt.className="txt";txt.textContent=it[0];
+  const row=document.createElement("div");row.className="row";
+  const chip=document.createElement("span");chip.className="target";chip.textContent="يُقال "+target+(target===1?" مرة":target===2?" مرتين":" مرات");
+  const tap=document.createElement("button");tap.className="tap";
+  tap.textContent=n>=target?"✓ تم — بارك الله فيك":"اضغط للعدّ  "+n+" / "+target;
+  tap.onclick=()=>{let cur=Math.min(target,+store[i]||0);if(cur<target){cur++;store[i]=cur;
+   if(navigator.vibrate)navigator.vibrate(cur>=target?[30,40,30]:15);save();renderAdhkar()}};
+  const rst=document.createElement("button");rst.className="rst";rst.textContent="↺";rst.title="تصفير";
+  rst.onclick=()=>{store[i]=0;save();renderAdhkar()};
+  row.append(chip,tap,rst);card.append(txt,row);box.appendChild(card)});
+ const pct=Math.round(doneN/cat.items.length*100);
+ $("#adhkarPct").textContent=pct+"%";$("#adhkarBar").style.width=pct+"%"}
+$("#adhkarReset").onclick=()=>{const d=day();if(d.adhkar)d.adhkar[adhkarCat]={};save();renderAdhkar()};
+/* recipes */
+function renderRecipe(){const r=RECIPES[curDay-1];const box=$("#recipeDetail");
+ box.innerHTML="";
+ const hero=document.createElement("div");hero.className="recipe-hero";
+ hero.innerHTML='<div class="lbl">🍽️ إفطار اليوم '+curDay+'</div><div class="dish"></div><div class="lbl">🌙 السحور: <b class="su"></b></div><div class="lbl" style="margin-top:4px">🍮 الحلو أو المشروب: <b class="de"></b></div>';
+ hero.querySelector(".dish").textContent=r.i;hero.querySelector(".su").textContent=r.s;hero.querySelector(".de").textContent=r.d;
+ const ing=document.createElement("p");ing.className="hint";ing.style.marginTop="12px";
+ ing.innerHTML="<b>المكونات الأساسية:</b> ";ing.append(document.createTextNode(r.ing));
+ const st=document.createElement("p");st.className="hint";st.style.background="var(--mint)";
+ st.innerHTML="<b>خطوات سريعة:</b> ";st.append(document.createTextNode(r.steps));
+ box.append(hero,ing,st);
+ const chk=$("#cookedChk");chk.checked=!!S.cooked[curDay];
+ $("#cookedWrap").classList.toggle("done",chk.checked);
+ const rec=S.recipes[curDay]||{};
+ $$("[data-r]").forEach(el=>el.value=rec[el.dataset.r]||"");
+ $$("#recipeGrid .rtile").forEach((t,i)=>{t.classList.toggle("cur",i+1===curDay);t.classList.toggle("cooked",!!S.cooked[i+1])})}
+(function(){const g=$("#recipeGrid");for(let i=1;i<=30;i++){const t=document.createElement("div");
+ t.className="rtile";t.innerHTML="<small>🍽️</small>"+i;
+ t.onclick=()=>{curDay=i;renderDay();save()};g.appendChild(t)}})();
+$("#cookedChk").onchange=e=>{S.cooked[curDay]=e.target.checked;save();renderRecipe()};
+/* shopping */
+(function(){const sh=$("#shopping");for(let i=0;i<8;i++){const l=document.createElement("label");
+ l.className="chk";l.style.marginTop="8px";
+ const c=document.createElement("input");c.type="checkbox";c.checked=!!S.shop["done"+i];
+ const inp=document.createElement("input");inp.type="text";inp.placeholder="صنف "+(i+1);inp.value=S.shop["item"+i]||"";
+ inp.style.border="none";inp.style.background="transparent";inp.style.padding="4px";
+ c.onchange=()=>{S.shop["done"+i]=c.checked;l.classList.toggle("done",c.checked);save()};
+ inp.oninput=()=>{S.shop["item"+i]=inp.value;save()};
+ l.classList.toggle("done",c.checked);l.append(c,inp);sh.appendChild(l)}})();
+/* challenge */
+(function(){const g=$("#chalGrid");CHALLENGE.forEach((t,i)=>{const n=i+1;
+ const tile=document.createElement("div");tile.className="ctile"+(S.chal[n]?" done":"");
+ const badge=document.createElement("span");badge.className="n";badge.textContent="اليوم "+n+(S.chal[n]?" ✓":"");
+ const txt=document.createElement("div");txt.className="t";txt.textContent=t;
+ tile.append(badge,txt);
+ tile.onclick=()=>{S.chal[n]=!S.chal[n];tile.classList.toggle("done",S.chal[n]);
+  badge.textContent="اليوم "+n+(S.chal[n]?" ✓":"");save()};
+ g.appendChild(tile)})})();
+/* health */
+const MOODS=["😄","🙂","😐","😔","😴"];
+function renderHealth(){const d=day();const h=d.health||{};
+ $$("[data-h]").forEach(el=>el.value=h[el.dataset.h]||"");
+ const w=$("#waterRow");w.innerHTML="";const cups=+h.water||0;
+ for(let i=1;i<=8;i++){const b=document.createElement("button");b.textContent="💧";
+  b.className=i<=cups?"on":"";b.setAttribute("aria-label","كوب ماء "+i);
+  b.onclick=()=>{const dd=day();dd.health=dd.health||{};
+   dd.health.water=(+dd.health.water===i)?i-1:i;save();renderHealth();healthSummary()};
+  w.appendChild(b)}
+ const m=$("#moodRow");m.innerHTML="";
+ MOODS.forEach(e=>{const b=document.createElement("button");b.textContent=e;
+  b.className=h.mood===e?"on":"";
+  b.onclick=()=>{const dd=day();dd.health=dd.health||{};dd.health.mood=e;save();renderHealth()};
+  m.appendChild(b)})}
+function healthSummary(){let sleep=[],water=[],steps=0,hasSteps=false;
+ Object.values(S.days).forEach(d=>{const h=d&&d.health;if(!h)return;
+  if(+h.sleep>0)sleep.push(+h.sleep);
+  if(+h.water>0)water.push(+h.water);
+  if(+h.steps>0){steps+=+h.steps;hasSteps=true}});
+ const avg=a=>a.length?(Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10):"—";
+ $("#avgSleep").textContent=avg(sleep);$("#avgWater").textContent=avg(water);
+ $("#totSteps").textContent=hasSteps?steps.toLocaleString("ar-EG"):"—"}
+/* render current day everywhere */
+function renderDay(){$$(".daySel").forEach(s=>s.value=curDay);const d=day();
+ $$("[data-d]").forEach(el=>el.value=d[el.dataset.d]||"");
+ checks("#prayers",["الفجر","الظهر","العصر","المغرب","العشاء"],"prayers");
+ checks("#nawafil",["التراويح","الشفع والوتر","قيام الليل","صلاة الضحى","أذكار الصباح","أذكار المساء"],"nawafil");
+ $("#duaOfDay").textContent=DUAS[curDay-1];
+ renderAdhkar();renderRecipe();renderHealth()}
+/* last ten */
+(function(){const box=$("#lastTen");for(let n=21;n<=30;n++){
+ const wrap=document.createElement("div");wrap.style.marginTop="18px";
+ const head=document.createElement("label");head.className="chk";
+ const c=document.createElement("input");c.type="checkbox";c.checked=!!(S.lastTen[n]||{}).done;
+ c.onchange=()=>{S.lastTen[n]=S.lastTen[n]||{};S.lastTen[n].done=c.checked;head.classList.toggle("done",c.checked);save()};
+ head.classList.toggle("done",c.checked);
+ head.append(c,document.createTextNode("ليلة "+n+(n%2===1?" — ليلة وترية ✨":"")));
+ wrap.appendChild(head);
+ const grid=document.createElement("div");grid.className="checks";grid.style.marginTop="10px";
+ ["قيام الليل","التراويح","صدقة","قرآن","دعاء طويل"].forEach(name=>{
+  const l=document.createElement("label");l.className="chk";
+  const cb=document.createElement("input");cb.type="checkbox";
+  const st=(S.lastTen[n]||{}).acts||{};cb.checked=!!st[name];l.classList.toggle("done",cb.checked);
+  cb.onchange=()=>{S.lastTen[n]=S.lastTen[n]||{};S.lastTen[n].acts=S.lastTen[n].acts||{};
+   S.lastTen[n].acts[name]=cb.checked;l.classList.toggle("done",cb.checked);save()};
+  l.append(cb,document.createTextNode(name));grid.appendChild(l)});
+ wrap.appendChild(grid);
+ [["worship","عبادتي هذه الليلة"],["dua","دعائي الأهم"]].forEach(([k,ph])=>{
+  const inp=document.createElement("input");inp.type="text";inp.placeholder=ph;
+  inp.style.marginTop="8px";inp.value=(S.lastTen[n]||{})[k]||"";
+  inp.oninput=()=>{S.lastTen[n]=S.lastTen[n]||{};S.lastTen[n][k]=inp.value;save()};
+  wrap.appendChild(inp)});
+ box.appendChild(wrap)}})();
+/* duas + charity */
+(function(){const box=$("#duas");for(let i=0;i<6;i++){const l=document.createElement("label");
+ l.textContent="دعاء "+(i+1);const t=document.createElement("textarea");
+ t.value=S.duas[i]||"";t.oninput=()=>{S.duas[i]=t.value;save()};box.append(l,t)}})();
+(function(){const box=$("#charity");for(let i=0;i<8;i++){const row=document.createElement("div");
+ row.className="two";row.style.marginTop="10px";
+ const a=document.createElement("input");a.type="text";a.placeholder="العمل";a.value=(S.charity[i]||{}).what||"";
+ const b=document.createElement("input");b.type="text";b.placeholder="لمن";b.value=(S.charity[i]||{}).who||"";
+ a.oninput=()=>{S.charity[i]=S.charity[i]||{};S.charity[i].what=a.value;save()};
+ b.oninput=()=>{S.charity[i]=S.charity[i]||{};S.charity[i].who=b.value;save()};
+ const l=document.createElement("label");l.className="chk";const c=document.createElement("input");c.type="checkbox";
+ c.checked=!!(S.charity[i]||{}).done;
+ c.onchange=()=>{S.charity[i]=S.charity[i]||{};S.charity[i].done=c.checked;l.classList.toggle("done",c.checked);save()};
+ l.classList.toggle("done",c.checked);l.append(c,document.createTextNode("تم"));
+ row.append(a,b);box.append(row,l)}})();
+/* backup */
+$("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="noor-ramadan-pro-backup.json";a.click()};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const data=JSON.parse(r.result);
+  if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("bad");
+  localStorage.setItem(KEY,JSON.stringify(data));location.reload()}
+  catch(err){alert("الملف غير صالح")}};r.readAsText(f)};
+$("#resetBtn").onclick=()=>{if(confirm("سيتم مسح كل بياناتك نهائيًا. متأكد؟")){localStorage.removeItem(KEY);location.reload()}};
+/* harmonious colour system: each card gets its own accent + tint */
+(function(){const pal=[["#c24d7e","#fde7ef"],["#9668b8","#f0e2f4"],["#c98a7a","#fdeef3"],["#e07856","#fdeadb"],["#b06ba8","#f6e8f2"],["#b0765f","#fbeedd"]];
+ $$(".card").forEach((c,i)=>{const [a,t]=pal[i%pal.length];c.style.borderTopColor=a;c.style.setProperty("--tint",t);
+  const h=c.querySelector("h2");if(h)h.style.color=a})})();
+renderDay();healthSummary();progress();
+</script>
+</body>
+</html>
